@@ -1,0 +1,22 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Harness: start everything",
+      "type": "shell",
+      "command": "npm run all",
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated", "group": "harness" }
+    },
+    {
+      "label": "Harness: open dashboard",
+      "type": "shell",
+      "command": "xdg-open http://localhost:3000/ui",
+      "windows": { "command": "Start-Process 'http://localhost:3000/ui'" },
+      "osx": { "command": "open http://localhost:3000/ui" },
+      "presentation": { "reveal": "silent", "panel": "shared" },
+      "problemMatcher": []
+    }
+  ]
+}

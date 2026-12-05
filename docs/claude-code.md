@@ -8,6 +8,8 @@ In Claude Code, run `/wayfinder <goal>` to map a goal into project destinations,
 
 ## Using Claude Code through the harness
 
+Using the VS Code extension rather than the terminal? The same variables go in `~/.claude/settings.json`; see [Use the harness from VS Code](vscode.md).
+
 `npm run claude` from the repo folder sets this up and starts Claude Code in one step; this is what it sets:
 
 ```powershell

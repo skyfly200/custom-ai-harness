@@ -89,6 +89,8 @@ That sets the variables below for you and starts Claude Code in this folder. Add
 
 The script only sets those variables; it does not install Claude Code. Install Claude Code and make sure its command is on your PATH first. On Windows, the launcher resolves either `claude.exe` or `claude.cmd`; if it is installed somewhere else, set `CLAUDE_CODE_BIN` to its full path. If the harness isn't answering it says so instead of starting Claude Code, so start `npm run all` first.
 
+Using VS Code's Claude Code extension instead? See [Use the harness from VS Code](docs/vscode.md).
+
 ```powershell
 $env:ANTHROPIC_BASE_URL = "http://localhost:3000"
 $env:ANTHROPIC_AUTH_TOKEN = "local-harness"
@@ -172,6 +174,7 @@ Everything past the quick start lives in `docs/`. Each page starts with a one-li
 | [Configuration](docs/configuration.md) | `.env` keys, `config.yaml`, `routellm-config.yaml`, and the Router classifier (Jev, Laya, RouteLLM) |
 | [Running the stack by hand](docs/running-the-stack.md) | Start the local engine, Gateway, Router and Interceptor one at a time |
 | [Claude Code and agent tools](docs/claude-code.md) | Connect Claude Code, `/wayfinder`, the command guard, `ask_jev_file` tools |
+| [Use the harness from VS Code](docs/vscode.md) | The Claude Code extension settings, pinning a model, and opening the dashboard from VS Code |
 | [Chat page](docs/chat.md) | Projects, skills, commands, MCP tools and git repos, voice, read-aloud and notifications, and imports from Claude Code |
 | [Dashboard, settings and usage](docs/control-ui.md) | The dashboard, the Settings page, the Usage page |
 | [Routing](docs/routing.md) | The routing editor, named strategies, tiers, effort, and how a request gets its model |

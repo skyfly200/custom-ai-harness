@@ -160,3 +160,64 @@ From `testout.txt` (264/282 passing):
 * **`gatewayConfig.test.js` (3):** resolved for the shipped `config.yaml` (its fallback chains had been deleted and are restored); the remaining fixture assertions depend on LF line endings — see `.gitattributes`.
 * **`calm.test.js` (1):** the test's `@media (hover: hover)` stripping regex misses the blocks in `ui/calm.css`, so hiding rules look like they sit outside the media query.
 * **`mcp.test.js` (1):** a stdio server that times out once is not retried — the second connect never lists tools (`test/fixtures/flaky-mcp-server.js`).
+# UI/UX improvement catalog (hand test, Dec 10, 2026)
+
+Ideas from the browser hand test of the live server ([results](docs/hand-testing.md#results-dec-10-2026)). This is a catalog only: nothing here is built or planned in order. The first list compares the harness with proactive assistants (Claude Duet, Muse).
+
+## Make it a proactive assistant
+
+* **Show the real model path state everywhere.** When the Gateway or OpenRouter is down, the assistant panel, the Chat composer and the Dashboard say so in one line ("Models are down: Gateway not running"), and Send explains why it will fail. Today the panel says "Ready".
+* **Show the OpenRouter balance.** One line on the Dashboard and Usage: credit left and when it runs out at the current pace, with a warning before it is empty. An empty balance is a silent outage today.
+* **Morning brief.** One short digest each morning: what changed in runs and PRs, what waits on you, what failed, the spend since yesterday. Sent to a web notification and a channel (Telegram, Discord).
+* **A Tasks page.** One list of open items with states (working, needs you, blocked, done). Approval cards, failed runs and finished runs each become an item, so "what needs me" has one answer.
+* **"Needs you" first.** The Dashboard opens on the items that wait on you (approvals, failed checks, runs to review), above the system status.
+* **Wake on a schedule.** Check-ins and the brief cannot run while the Machine sleeps after 5 idle minutes. Wake it with an outside timer.
+* **Persistent memory.** Notes and skills survive a sleep (today `/notes` is empty after a wake). Show "Saved" next to `/remember`.
+* **Check-ins that can use read-only tools**, so a check-in can look at runs, PRs and mail and report something useful.
+* **Connectors in one place.** Show which apps the assistant can reach (Gmail, Calendar, GitHub) and connect them from the panel, like a connect card.
+* **Ask before a large or costly request.** When a request will send many tools or a large context, show the token count and cost before it goes.
+
+## Chat
+
+* **A small default tool set for a new chat.** Today a new chat turns on all 344 tools (about 159k tokens a request). Default to no MCP servers, or to the set of the last chat, and show the token cost next to each server.
+* **A sane Max tokens default and limit.** Cap the field at the chosen model's real output limit; 800,000 is accepted today.
+* **Do not jump after load.** Show a loading state until server chats load, keep the open drawer open, and stay on the chat the user opened.
+* **Hide controls the server cannot use.** Hide "Add a git folder" on the hosted server instead of showing it disabled.
+
+## Assistant panel and page
+
+* **Alt+A closes the panel from the message box too**, since that is where focus goes when it opens.
+* **One conversation for real.** Show commands such as `/notes` and their answers on both the panel and the Assistant page, use one greeting, and give the page the mic button the panel has.
+* **List `/yes` and `/no` in `/help`.**
+* **Suggested first actions** in an empty panel ("What needs me?", "Summarize today's runs"), like the prompt chips in Duet.
+
+## Dashboard, Usage and Routing
+
+* **Usage opens on a range** (last 30 days, or All time when the last 30 days are empty), never on no range with zero totals.
+* **Pace from recent use.** Hide or mark the "per 30 days" pace when nothing ran in the range, instead of an average from old data.
+* **Fewer redraws.** The Dashboard redraws the agent and run lists every 3 seconds; update only what changed, so text does not flicker and focus is kept.
+* **One source for "Recent chats".** Show a loading state, not "No chats yet on this browser", until server chats load.
+
+## Agents, Apps and Skills
+
+* **State on the agent orbs** (Idle, Running, Needs you), as on the Dashboard.
+* **Keep Delete away from New run and Edit** on the agent page, and confirm it with an in-page dialog.
+* **Do not show "No work committed yet" next to an unfinished run**; say "Run not finished".
+* **Fix or remove the Apps fold on the Agents page.** It renders as an empty "▸" now that Apps has its own page.
+* **Find duplicate apps.** `cadence` is registered two times with the same repo; warn on import and offer to merge.
+* **Clear checkbox style on Skills.** Unchecked "Used by" boxes look like filled grey squares.
+
+## Settings and Users
+
+* **Warn when the Router's strong and weak models are the same**, since routing then makes no choice.
+* **Unique field names.** Settings has two fields named "Prompt characters sent".
+* **Fix the console errors on the Settings page.**
+* **Review accounts on Users.** Flag admins and guests with no requests for a long time, so old accounts (such as test ones) are easy to remove.
+* **Show the OpenRouter connection line** that #273 describes, or remove it from the docs.
+
+## Small screens
+
+* **Keep the sleep badge out of the text.** At 500 px it covers the Usage "Updated" line and the Routing "Loaded" time. Put it in the top bar.
+* **Keep the assistant orb off card content** at the bottom of the Dashboard (add bottom padding).
+* **Readable Routing graph on a phone**: scroll it sideways at a fixed size, or show a list in its place.
+* **Usage chart axis to today**, not to the last day with data.
